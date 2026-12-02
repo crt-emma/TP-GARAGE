@@ -28,8 +28,10 @@ public class Voiture {
 	 * @param g le garage où la voiture va stationner
 	 * @throws IllegalStateException Si déjà dans un garage
 	 */
-	public void entreAuGarage(Garage g) throws IllegalStateException {
-		// Et si la voiture est déjà dans un garage ?
+			public void entreAuGarage(Garage g) throws IllegalStateException {
+		if (estDansUnGarage()) {
+			throw new IllegalStateException("La voiture est déjà dans un garage");
+		}
 
 		Stationnement s = new Stationnement(this, g);
 		myStationnements.add(s);
@@ -41,13 +43,13 @@ public class Voiture {
 	 *
 	 * @throws IllegalStateException si la voiture n'est pas dans un garage
 	 */
-	public void sortDuGarage() throws IllegalStateException {
-		throw new UnsupportedOperationException("Pas encore implémenté");
-		// TODO: Implémenter cette méthode
-		// Trouver le dernier stationnement de la voiture
-		// Terminer ce stationnement
+			public void sortDuGarage() throws IllegalStateException {
+		if (!estDansUnGarage()) {   // le ! veut dire "pas"
+			throw new IllegalStateException("La voiture n'est pas dans un garage");
+		}
+		Stationnement dernier = myStationnements.get(myStationnements.size() - 1);
+		dernier.terminer();   // enregistre la date de sortie
 	}
-
 	/**
 	 * Calcule l'ensemble des garages visités par cette voiture
 	 *

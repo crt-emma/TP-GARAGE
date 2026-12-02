@@ -53,9 +53,12 @@ public class Voiture {
 	 *
 	 * @return l'ensemble des garages visités par cette voiture
 	 */
-	public Set<Garage> garagesVisites() {
-		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
+		public Set<Garage> garagesVisites() {
+		Set<Garage> resultat = new HashSet<>();
+		for (Stationnement s : myStationnements) {   // pour chaque stationnement s
+			resultat.add(s.getGarageVisite());       // on ajoute son garage
+		}
+		return resultat;
 	}
 
 	/**
@@ -63,10 +66,13 @@ public class Voiture {
 	 *
 	 * @return vrai si la voiture est dans un garage, faux sinon
 	 */
-	public boolean estDansUnGarage() {
-		// TODO: Implémenter cette méthode
-		throw new UnsupportedOperationException("Pas encore implémenté");
-		// Vrai si il y a des stationnements et le dernier stationnement est en cours
+		public boolean estDansUnGarage() {
+		if (myStationnements.isEmpty()) {   // jamais allée dans un garage
+			return false;
+		}
+		// le dernier élément de la liste = le stationnement le plus récent
+		Stationnement dernier = myStationnements.get(myStationnements.size() - 1);
+		return dernier.estEnCours();
 	}
 
 	/**
